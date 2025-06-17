@@ -1,3 +1,4 @@
+// src/components/Services.jsx
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -11,38 +12,45 @@ import {
 } from 'react-icons/fa';
 import '../assets/styles.css';
 
+
 gsap.registerPlugin(ScrollTrigger);
 
 const services = [
   {
     icon: <FaTools className="service-icon" />,
     title: 'System Management',
-    description: 'Daily support and updates for CRMs and platforms like Salesforce, HubSpot, Monday, and more.'
+    description:
+      'Daily support and updates for CRMs and platforms like Salesforce, HubSpot, Monday, and more.'
   },
   {
     icon: <FaCogs className="service-icon" />,
     title: 'Customization',
-    description: 'Tailored workflows, fields, layouts, and automation to match how your team actually works.'
+    description:
+      'Tailored workflows, fields, layouts, and automation to match how your team actually works.'
   },
   {
     icon: <FaPlug className="service-icon" />,
     title: 'Integrations',
-    description: 'Connect your CRMs, forms, emails, calendars, and tools into one seamless ecosystem.'
+    description:
+      'Connect your CRMs, forms, emails, calendars, and tools into one seamless ecosystem.'
   },
   {
     icon: <FaRocket className="service-icon" />,
     title: 'Implementation',
-    description: 'Full setup, data migration, and onboarding — fast, efficient, and ready to scale.'
+    description:
+      'Full setup, data migration, and onboarding — fast, efficient, and ready to scale.'
   },
   {
     icon: <FaSyncAlt className="service-icon" />,
     title: 'Automation & Workflows',
-    description: 'Build triggers, reminders, email/text flows, and time-saving automations.'
+    description:
+      'Build triggers, reminders, email/text flows, and time-saving automations.'
   },
   {
     icon: <FaDatabase className="service-icon" />,
     title: 'Data Services',
-    description: 'Data cleanup, deduplication, segmentation, smart lists, and export/import help.'
+    description:
+      'Data cleanup, deduplication, segmentation, smart lists, and export/import help.'
   }
 ];
 
@@ -63,7 +71,7 @@ const Services = () => {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top 80%',
-          toggleActions: 'play none none none',
+          toggleActions: 'play none none none'
         },
         clearProps: 'all'
       }
@@ -73,7 +81,9 @@ const Services = () => {
   return (
     <section id="services" className="section section-light" ref={sectionRef}>
       <h2 className="section-title">Our Services</h2>
-      <p className="section-subtitle">We handle your systems so you can handle your business.</p>
+      <p className="section-subtitle">
+        We handle your systems so you can handle your business.
+      </p>
       <div className="services-grid">
         {services.map((service, index) => (
           <div className="service-card" key={index}>

@@ -27,24 +27,56 @@ const Clients = () => {
         ease: 'power2.out',
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 80%',
+          start: 'top 85%',
           toggleActions: 'play none none none',
         },
-        clearProps: 'all',
       }
     );
   }, []);
 
   return (
-    <section id="clients" className="clients-section" ref={sectionRef}>
-      <h2 className="section-title">Our Clients</h2>
-      <div className="clients-logos">
-        <img src={agudah} alt="Agudah Israel" className="client-logo" />
-        <img src={chabadMiami} alt="Chabad of Miami" className="client-logo" />
-        <img src={ecomDiversify} alt="Ecom Diversify" className="client-logo" />
-        <img src={forwardPPC} alt="Forward PPC" className="client-logo" />
-        <img src={machane} alt="Machane Yisrael" className="client-logo" />
+    <section id="clients" className="clients-section py-5" ref={sectionRef}>
+      <div className="container text-center">
+        <h2 className="display-6 fw-bold text-primary mb-3">
+          Our Clients
+        </h2>
+        <div className="underline mb-4 mx-auto" style={{ width: '100px', height: '4px', background: '#3b82f6', borderRadius: '2px' }}></div>
+        <div className="clients-logos d-flex flex-wrap justify-content-center align-items-center gap-5 px-4">
+          <img src={agudah} alt="Agudah Israel" className="client-logo" />
+          <img src={chabadMiami} alt="Chabad of Miami" className="client-logo" />
+          <img src={ecomDiversify} alt="Ecom Diversify" className="client-logo" />
+          <img src={forwardPPC} alt="Forward PPC" className="client-logo" />
+          <img src={machane} alt="Machane Yisrael" className="client-logo" />
+        </div>
       </div>
+
+      <style jsx>{`
+  .clients-section {
+    background-color: #f9fafb;
+  }
+
+  .client-logo {
+    height: 100px; /* Increased from 60px */
+    max-width: 200px;
+    object-fit: contain;
+    filter: grayscale(100%);
+    opacity: 0.85;
+    transition: all 0.3s ease;
+  }
+
+  .client-logo:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.05);
+  }
+
+  @media (max-width: 768px) {
+    .client-logo {
+      height: 80px;
+      max-width: 160px;
+    }
+  }
+`}</style>
     </section>
   );
 };
